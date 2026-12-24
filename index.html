@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>등대지기 디펜스</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+      /* 화면을 창 크기에 맞춘다. 넓은 창에서는 9:16 세로 화면을 가운데 두고, 9:16보다 좁은 휴대폰에서는 화면을 꽉 채운다. */
+      /* --u는 게임 화면(540x960)의 1픽셀이 브라우저에서 차지하는 길이다. */
+      html { --u: calc(min(100vw, 100vh * 9 / 16) / 540); }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: #040910; }
+      body { display: flex; align-items: center; justify-content: center; }
+      #unity-canvas { display: block; width: min(100vw, calc(100vh * 9 / 16)); height: 100vh; background: #040910; outline: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      /* 휴대폰 브라우저는 주소창이 접히고 펴지면서 보이는 높이가 바뀐다. */
+      @supports (height: 100dvh) {
+        html { --u: calc(min(100vw, 100dvh * 9 / 16) / 540); }
+        #unity-canvas { width: min(100vw, calc(100dvh * 9 / 16)); height: 100dvh; }
+      }
+
+      /* 불러오기 화면(기획안 4-2-4). 로고와 막대는 타이틀 화면의 로고와 "시작" 버튼 자리에 둔다(2d/title/README.md). */
+      #loading { position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: #07111b; transition: opacity 0.25s; }
+      #loading.done { opacity: 0; pointer-events: none; }
+      #loading-board { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 540); height: calc(var(--u) * 960); transform: translate(-50%, -50%); }
+      #loading-logo { position: absolute; left: calc(var(--u) * 30); top: calc(var(--u) * 86); width: calc(var(--u) * 480); height: calc(var(--u) * 270); }
+      #loading-bar { position: absolute; left: calc(var(--u) * 150); top: calc(var(--u) * 577); width: calc(var(--u) * 240); height: calc(var(--u) * 14); box-sizing: border-box; border: calc(var(--u) * 2) solid #2f465d; border-radius: calc(var(--u) * 7); background: #0a1626; overflow: hidden; }
+      #loading-fill { width: 0; height: 100%; background: #ffcf6b; transition: width 0.15s; }
+      #loading-text { position: absolute; left: 0; top: calc(var(--u) * 604); width: 100%; color: #cbd5d6; font: calc(var(--u) * 17)/1.5 sans-serif; text-align: center; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <div id="loading-board">
+        <img id="loading-logo" src="logo.png" alt="등대지기 디펜스">
+        <div id="loading-bar"><div id="loading-fill"></div></div>
+        <div id="loading-text">불러오는 중…</div>
+      </div>
+    </div>
+    <script src="Build/Web.loader.js"></script>
+    <script>
+      var loading = document.querySelector("#loading");
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/Web.data.unityweb",
+        frameworkUrl: "Build/Web.framework.js.unityweb",
+        codeUrl: "Build/Web.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "등대지기 디펜스",
+        productVersion: "1.0",
+        // 화면 배율이 3배인 휴대폰에서 그리는 양이 지나치게 커지지 않도록 2배까지만 쓴다.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      }, function (progress) {
+        document.querySelector("#loading-fill").style.width = Math.round(progress * 100) + "%";
+      }).then(function () {
+        loading.classList.add("done");
+        setTimeout(function () { loading.style.display = "none"; }, 300);
+      }).catch(function (message) {
+        // 막대를 감추고 그 자리에 오류를 적는다.
+        document.querySelector("#loading-bar").style.display = "none";
+        document.querySelector("#loading-text").textContent = message;
+      });
+    </script>
+  </body>
+</html>
