@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- 시험용 링크의 첫 화면. 판, 장비, 시작할 웨이브를 골라 시험용 웹 빌드(play.html?test=…)를 연다.
+     tools/publish-web.ps1이 판의 목록(stage.csv)과 빌드 이름을 채워 test/index.html로 올린다. 주소의 값의 뜻은 Assets/Scripts/Core/TestStart.cs에 있다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>등대지기 디펜스 시험용</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #07111b; color: #cbd5d6; font: 16px/1.5 system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+  main { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0; font-size: 24px; color: #fff3cf; }
+  h2 { margin: 28px 0 8px; font-size: 16px; color: #ffcf6b; }
+  p { margin: 6px 0 0; font-size: 14px; color: #93a6b5; }
+  .pick { display: flex; gap: 8px; }
+  .pick button { flex: 1; min-height: 48px; padding: 0 4px; border: 2px solid #2f465d; border-radius: 10px; background: #0a1626; color: #cbd5d6; font: inherit; font-weight: 700; cursor: pointer; }
+  .pick button[aria-pressed="true"] { border-color: #ffcf6b; background: #22344a; color: #fff3cf; }
+  .run { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 8px; padding: 8px 14px; border: 2px solid #2f465d; border-radius: 10px; background: #13233a; color: inherit; text-decoration: none; }
+  .run:hover { border-color: #5b7c9c; }
+  .run b { display: block; color: #fff3cf; }
+  .run span { font-size: 14px; color: #a9bac6; }
+  .run i { flex: none; width: 28px; text-align: center; font-style: normal; font-weight: 700; font-size: 20px; color: #ffcf6b; }
+  button:focus-visible, .run:focus-visible { outline: 3px solid #74e0d0; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>등대지기 디펜스 시험용</h1>
+  <p>판을 고르고 타이틀에서 "시작"을 누르면 그 판이 바로 열립니다. 다른 판은 브라우저의 뒤로 가기로 돌아와 고르세요. 여기서 한 판은 저장되지 않고, 원래 링크의 기록도 바뀌지 않습니다.</p>
+
+  <h2>장비</h2>
+  <div class="pick" id="kit"></div>
+  <p id="kit-note"></p>
+
+  <h2>시작할 웨이브</h2>
+  <div class="pick" id="from"></div>
+  <p id="from-note"></p>
+
+  <div id="runs"></div>
+  <p style="margin-top:28px">빌드 2026-12-26 21:46, 커밋 7acdae3</p>
+</main>
+<script>
+  var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":""},
+    {"kind":"Stage","number":1,"name":"잔잔한 앞바다","info":"기름통을 비추면 기름을 얻습니다"},
+    {"kind":"Stage","number":2,"name":"폭풍의 밤","info":"번개가 치면 탑이 모두 쏩니다"},
+    {"kind":"Stage","number":3,"name":"갈라진 바다","info":"물살이 센 쪽은 적이 빨리 옵니다"},
+    {"kind":"Stage","number":4,"name":"안개 낀 만","info":"안개 속 적은 비춰야 보입니다"},
+    {"kind":"Stage","number":5,"name":"난파선 무덤","info":"떠도는 난파선이 빛을 가립니다"},
+    {"kind":"Stage","number":6,"name":"얼음 바다","info":"빛이 떠난 탑은 얼어붙습니다"},
+    {"kind":"Stage","number":7,"name":"소용돌이 목","info":"소용돌이가 적을 붙들어 모읍니다"},
+    {"kind":"Stage","number":8,"name":"붉은 달","info":"달이 붉으면 비춘 적이 빨라집니다"},
+    {"kind":"Stage","number":9,"name":"옛 등대","info":"푸른 빛 속의 탑은 쏘면서 찹니다"},
+    {"kind":"Stage","number":10,"name":"깊은 바다","info":"등불이 이따금 꺼졌다 켜집니다"},
+    {"kind":"Dungeon","number":1,"name":"꺼져 가는 등불","info":"빛이 점점 좁아집니다. 적을 잡으면 다시 넓어집니다"},
+    {"kind":"Dungeon","number":2,"name":"뒤집힌 밤","info":"탑이 빛 안에서 차고, 빛 밖에서 쏩니다"},
+    {"kind":"Dungeon","number":3,"name":"깨진 거울","info":"빛이 좌우 둘로 갈라집니다. 모으면 안쪽, 벌리면 바깥쪽을 비춥니다"},
+    {"kind":"Dungeon","number":4,"name":"녹슨 등대","info":"빛을 크게 돌리면 톱니가 뻑뻑해집니다. 가만히 두면 풀립니다"}];   // { kind, number, name, info }
+
+  // 차림: 거울, 심지, 종의 단계와 칩 셋의 단계. "알맞게"는 그 판의 난이도를 잴 때 단 것이다(tools/sim/Program.cs의 Goals).
+  function wear(mirror, wick, bell, chip) {
+    var all = [];
+    if (mirror) all.push("wide_mirror:" + mirror);
+    if (wick) all.push("ember_wick:" + wick);
+    if (bell) all.push("tide_bell:" + bell);
+    if (chip) all.push("hook_tip:" + chip, "burn_powder:" + chip, "ice_anchor:" + chip);
+    return all.join(",");
+  }
+  var FIT = {
+    stage1: "", stage2: wear(1), stage3: wear(2, 2, 1), stage4: wear(2, 2, 1), stage5: wear(2, 2, 1),
+    stage10: wear(3, 3, 3, 3), dungeon1: wear(1, 1, 1), dungeon2: wear(1, 1, 1), dungeon4: wear(3, 3, 3, 1)
+  };
+  var KITS = [
+    { name: "맨손", note: "장비와 칩 없이 시작합니다.", wear: function () { return ""; } },
+    { name: "알맞게", note: "그 판의 난이도를 맞출 때 단 장비와 칩입니다. 난이도는 이것으로 봐 주세요.", wear: function (id) { return id in FIT ? FIT[id] : wear(2, 2, 1, 1); } },
+    { name: "끝까지", note: "장비 셋과 칩 셋을 끝까지 올려 답니다.", wear: function () { return wear(5, 5, 5, 3); } }
+  ];
+  var FROMS = [
+    { name: "처음", note: "보통 판과 같습니다." },
+    { name: "중간", note: "스테이지는 5웨이브, 던전은 2웨이브부터입니다. 탑은 없고 기름 700으로 직접 짓습니다.", oil: 700 },
+    { name: "마지막", note: "보스가 있는 판이면 보스부터입니다. 탑은 없고 기름 1500으로 직접 짓습니다. 강화 카드가 없어 실제보다 어렵습니다.", oil: 1500 }
+  ];
+  var kit = 1, from = 0;
+
+  function link(run) {
+    var id = run.kind.toLowerCase() + run.number, on = KITS[kit].wear(id), at = FROMS[from];
+    if (run.kind === "Tutorial") return "play.html?test=tutor1";   // 튜토리얼에는 장비가 없고 늘 처음부터다
+    return "play.html?test=" + id + (on ? "&wear=" + on : "") + (at.oil ? "&wave=" + (from === 2 ? 0 : run.kind === "Dungeon" ? 2 : 5) + "&oil=" + at.oil : "");
+  }
+  function make(tag, text, name) { var e = document.createElement(tag); if (text) e.textContent = text; if (name) e.className = name; return e; }
+  function choices(id, list, now, set) {
+    var box = document.getElementById(id);
+    box.textContent = "";
+    list.forEach(function (one, i) {
+      var b = make("button", one.name);
+      b.type = "button";
+      b.setAttribute("aria-pressed", i === now);
+      b.onclick = function () { set(i); draw(); box.children[i].focus(); };
+      box.appendChild(b);
+    });
+    document.getElementById(id + "-note").textContent = list[now].note;
+  }
+  function row(href, mark, name, info) {
+    var a = make("a", "", "run"), words = make("div");
+    a.href = href;
+    a.appendChild(make("i", mark));
+    words.appendChild(make("b", name));
+    if (info) words.appendChild(make("span", info));
+    a.appendChild(words);
+    return a;
+  }
+  function draw() {
+    choices("kit", KITS, kit, function (i) { kit = i; });
+    choices("from", FROMS, from, function (i) { from = i; });
+    var box = document.getElementById("runs");
+    box.textContent = "";
+    [["Stage", "스테이지"], ["Dungeon", "던전"], ["Tutorial", "그 밖"]].forEach(function (part) {
+      box.appendChild(make("h2", part[1]));
+      RUNS.filter(function (r) { return r.kind === part[0]; }).forEach(function (r) {
+        box.appendChild(r.kind === "Tutorial" ? row(link(r), "▶", "튜토리얼", "안내가 나오는 첫 10웨이브") : row(link(r), r.number, r.name, r.info));
+      });
+    });
+    box.appendChild(row("play.html?test=lobby&clear=10&dungeon=4&pearl=2000&cog=500", "⌂", "로비", "모든 판이 열려 있고 진주 2000, 톱니 500을 가졌습니다"));
+  }
+  // 뒤로 가기로 돌아왔을 때 고른 것이 그대로 있게 한다
+  try { kit = +(sessionStorage.kit || 1); from = +(sessionStorage.from || 0); } catch (e) { }
+  window.addEventListener("pagehide", function () { try { sessionStorage.kit = kit; sessionStorage.from = from; } catch (e) { } });
+  draw();
+</script>
+</body>
+</html>
