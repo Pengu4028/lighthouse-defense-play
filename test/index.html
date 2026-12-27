@@ -40,7 +40,7 @@
   <p id="from-note"></p>
 
   <div id="runs"></div>
-  <p style="margin-top:28px">빌드 2026-12-27 20:35, 커밋 62c6b83</p>
+  <p style="margin-top:28px">빌드 2026-12-28 02:56, 커밋 01f0031</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","train":0},
@@ -121,6 +121,8 @@
       box.appendChild(make("h2", part[1]));
       RUNS.filter(function (r) { return r.kind === part[0]; }).forEach(function (r) {
         box.appendChild(r.kind === "Tutorial" ? row(link(r), "▶", "튜토리얼", "안내가 나오는 첫 10웨이브") : row(link(r), r.number, r.name, r.info));
+        // 견본(2026-12-28): 1웨이브의 안내가 판을 한 번만 세운다. 공유 링크의 게임에는 없다(TestStart.Soft)
+        if (r.kind === "Tutorial") box.appendChild(row(link(r) + "&soft=1", "▶", "튜토리얼 (견본: 덜 멈춤)", "1웨이브에서 판이 멈추는 것은 처음 한 번뿐입니다. 나머지 안내는 멈추지 않고 알려 줍니다"));
       });
     });
     box.appendChild(row("play.html?test=lobby&clear=10&dungeon=4&pearl=2000&cog=500", "⌂", "로비", "모든 판이 열려 있고 진주 2000, 톱니 500을 가졌습니다"));
