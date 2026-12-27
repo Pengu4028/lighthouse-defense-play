@@ -31,7 +31,7 @@
   <h1>등대지기 디펜스 시험용</h1>
   <p>판을 고르고 타이틀에서 "시작"을 누르면 그 판이 바로 열립니다. 다른 판은 브라우저의 뒤로 가기로 돌아와 고르세요. 여기서 한 판은 저장되지 않고, 원래 링크의 기록도 바뀌지 않습니다.</p>
 
-  <h2>장비</h2>
+  <h2>장비와 단련</h2>
   <div class="pick" id="kit"></div>
   <p id="kit-note"></p>
 
@@ -40,24 +40,24 @@
   <p id="from-note"></p>
 
   <div id="runs"></div>
-  <p style="margin-top:28px">빌드 2026-12-26 21:46, 커밋 7acdae3</p>
+  <p style="margin-top:28px">빌드 2026-12-27 14:12, 커밋 a152577</p>
 </main>
 <script>
-  var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":""},
-    {"kind":"Stage","number":1,"name":"잔잔한 앞바다","info":"기름통을 비추면 기름을 얻습니다"},
-    {"kind":"Stage","number":2,"name":"폭풍의 밤","info":"번개가 치면 탑이 모두 쏩니다"},
-    {"kind":"Stage","number":3,"name":"갈라진 바다","info":"물살이 센 쪽은 적이 빨리 옵니다"},
-    {"kind":"Stage","number":4,"name":"안개 낀 만","info":"안개 속 적은 비춰야 보입니다"},
-    {"kind":"Stage","number":5,"name":"난파선 무덤","info":"떠도는 난파선이 빛을 가립니다"},
-    {"kind":"Stage","number":6,"name":"얼음 바다","info":"빛이 떠난 탑은 얼어붙습니다"},
-    {"kind":"Stage","number":7,"name":"소용돌이 목","info":"소용돌이가 적을 붙들어 모읍니다"},
-    {"kind":"Stage","number":8,"name":"붉은 달","info":"달이 붉으면 비춘 적이 빨라집니다"},
-    {"kind":"Stage","number":9,"name":"옛 등대","info":"푸른 빛 속의 탑은 쏘면서 찹니다"},
-    {"kind":"Stage","number":10,"name":"깊은 바다","info":"등불이 이따금 꺼졌다 켜집니다"},
-    {"kind":"Dungeon","number":1,"name":"꺼져 가는 등불","info":"빛이 점점 좁아집니다. 적을 잡으면 다시 넓어집니다"},
-    {"kind":"Dungeon","number":2,"name":"뒤집힌 밤","info":"탑이 빛 안에서 차고, 빛 밖에서 쏩니다"},
-    {"kind":"Dungeon","number":3,"name":"깨진 거울","info":"빛이 좌우 둘로 갈라집니다. 모으면 안쪽, 벌리면 바깥쪽을 비춥니다"},
-    {"kind":"Dungeon","number":4,"name":"녹슨 등대","info":"빛을 크게 돌리면 톱니가 뻑뻑해집니다. 가만히 두면 풀립니다"}];   // { kind, number, name, info }
+  var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","train":0},
+    {"kind":"Stage","number":1,"name":"잔잔한 앞바다","info":"기름통을 비추면 기름을 얻습니다","train":0},
+    {"kind":"Stage","number":2,"name":"폭풍의 밤","info":"번개가 치면 탑이 모두 쏩니다","train":0},
+    {"kind":"Stage","number":3,"name":"갈라진 바다","info":"물살이 센 쪽은 적이 빨리 옵니다","train":0},
+    {"kind":"Stage","number":4,"name":"안개 낀 만","info":"안개 속 적은 비춰야 보입니다","train":2},
+    {"kind":"Stage","number":5,"name":"난파선 무덤","info":"떠도는 난파선이 빛을 가립니다","train":3},
+    {"kind":"Stage","number":6,"name":"얼음 바다","info":"빛이 떠난 탑은 얼어붙습니다","train":4},
+    {"kind":"Stage","number":7,"name":"소용돌이 목","info":"소용돌이가 적을 붙들어 모읍니다","train":5},
+    {"kind":"Stage","number":8,"name":"붉은 달","info":"달이 붉으면 비춘 적이 빨라집니다","train":6},
+    {"kind":"Stage","number":9,"name":"옛 등대","info":"푸른 빛 속의 탑은 쏘면서 찹니다","train":7},
+    {"kind":"Stage","number":10,"name":"깊은 바다","info":"등불이 이따금 꺼졌다 켜집니다","train":8},
+    {"kind":"Dungeon","number":1,"name":"꺼져 가는 등불","info":"빛이 점점 좁아집니다. 적을 잡으면 다시 넓어집니다","train":0},
+    {"kind":"Dungeon","number":2,"name":"뒤집힌 밤","info":"탑이 빛 안에서 차고, 빛 밖에서 쏩니다","train":3},
+    {"kind":"Dungeon","number":3,"name":"깨진 거울","info":"빛이 좌우 둘로 갈라집니다. 모으면 안쪽, 벌리면 바깥쪽을 비춥니다","train":5},
+    {"kind":"Dungeon","number":4,"name":"녹슨 등대","info":"빛을 크게 돌리면 톱니가 뻑뻑해집니다. 가만히 두면 풀립니다","train":7}];   // { kind, number, name, info, train }
 
   // 차림: 거울, 심지, 종의 단계와 칩 셋의 단계. "알맞게"는 그 판의 난이도를 잴 때 단 것이다(tools/sim/Program.cs의 Goals).
   function wear(mirror, wick, bell, chip) {
@@ -72,10 +72,11 @@
     stage1: "", stage2: wear(1), stage3: wear(2, 2, 1), stage4: wear(2, 2, 1), stage5: wear(2, 2, 1),
     stage10: wear(3, 3, 3, 3), dungeon1: wear(1, 1, 1), dungeon2: wear(1, 1, 1), dungeon4: wear(3, 3, 3, 1)
   };
+  // train은 단련의 단계(탑 다섯과 등대 모두). "알맞게"는 그 판의 권장 단계(stage 표의 train)다
   var KITS = [
-    { name: "맨손", note: "장비와 칩 없이 시작합니다.", wear: function () { return ""; } },
-    { name: "알맞게", note: "그 판의 난이도를 맞출 때 단 장비와 칩입니다. 난이도는 이것으로 봐 주세요.", wear: function (id) { return id in FIT ? FIT[id] : wear(2, 2, 1, 1); } },
-    { name: "끝까지", note: "장비 셋과 칩 셋을 끝까지 올려 답니다.", wear: function () { return wear(5, 5, 5, 3); } }
+    { name: "맨손", note: "장비, 칩, 단련 없이 시작합니다.", wear: function () { return ""; }, train: function () { return 0; } },
+    { name: "알맞게", note: "그 판의 난이도를 맞출 때 단 장비와 칩, 그 판의 권장 단련 단계입니다. 난이도는 이것으로 봐 주세요.", wear: function (id) { return id in FIT ? FIT[id] : wear(2, 2, 1, 1); }, train: function (run) { return run.train || 0; } },
+    { name: "끝까지", note: "장비 셋, 칩 셋, 단련을 모두 끝까지 올립니다.", wear: function () { return wear(5, 5, 5, 3); }, train: function () { return 10; } }
   ];
   var FROMS = [
     { name: "처음", note: "보통 판과 같습니다." },
@@ -85,9 +86,9 @@
   var kit = 1, from = 0;
 
   function link(run) {
-    var id = run.kind.toLowerCase() + run.number, on = KITS[kit].wear(id), at = FROMS[from];
+    var id = run.kind.toLowerCase() + run.number, on = KITS[kit].wear(id), up = KITS[kit].train(run), at = FROMS[from];
     if (run.kind === "Tutorial") return "play.html?test=tutor1";   // 튜토리얼에는 장비가 없고 늘 처음부터다
-    return "play.html?test=" + id + (on ? "&wear=" + on : "") + (at.oil ? "&wave=" + (from === 2 ? 0 : run.kind === "Dungeon" ? 2 : 5) + "&oil=" + at.oil : "");
+    return "play.html?test=" + id + (on ? "&wear=" + on : "") + (up ? "&train=" + up : "") + (at.oil ? "&wave=" + (from === 2 ? 0 : run.kind === "Dungeon" ? 2 : 5) + "&oil=" + at.oil : "");
   }
   function make(tag, text, name) { var e = document.createElement(tag); if (text) e.textContent = text; if (name) e.className = name; return e; }
   function choices(id, list, now, set) {
