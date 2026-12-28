@@ -40,7 +40,7 @@
   <p id="from-note"></p>
 
   <div id="runs"></div>
-  <p style="margin-top:28px">빌드 2026-12-28 02:56, 커밋 01f0031</p>
+  <p style="margin-top:28px">빌드 2026-12-29 02:20, 커밋 3fa0138</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","train":0},
@@ -126,6 +126,8 @@
       });
     });
     box.appendChild(row("play.html?test=lobby&clear=10&dungeon=4&pearl=2000&cog=500", "⌂", "로비", "모든 판이 열려 있고 진주 2000, 톱니 500을 가졌습니다"));
+    // 견본(2026-12-29): 홈에 여울이 서 있다. 왼쪽의 얼굴 줄로 바꾼다(TestStart의 home. &stand=1을 붙이면 홈 그림이 없는 캐릭터도 컷신 그림으로 선다)
+    box.appendChild(row("play.html?test=lobby&clear=10&dungeon=4&pearl=2000&cog=500&home=yeoul", "⌂", "로비 (견본: 홈의 여울)", "홈에 여울이 서 있습니다. 왼쪽의 얼굴 줄을 눌러 새벽과 바꿉니다"));
   }
   // 뒤로 가기로 돌아왔을 때 고른 것이 그대로 있게 한다
   try { kit = +(sessionStorage.kit || 1); from = +(sessionStorage.from || 0); } catch (e) { }
