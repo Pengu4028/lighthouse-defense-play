@@ -40,7 +40,7 @@
   <p id="from-note"></p>
 
   <div id="runs"></div>
-  <p style="margin-top:28px">빌드 2026-12-29 05:00, 커밋 106b456</p>
+  <p style="margin-top:28px">빌드 2026-12-29 05:30, 커밋 8cf0257</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","train":0},
@@ -126,6 +126,16 @@
       });
     });
     box.appendChild(row("play.html?test=lobby&clear=10&dungeon=4&pearl=2000&cog=500", "⌂", "로비", "모든 판이 열려 있고 진주 2000, 톱니 500을 가졌습니다"));
+    // 10차(2026-12-29): 밤새 건진 것. 로비에 처음 온 날은 홈에 예고가 뜨고, &day=1을 붙이면 하루를 넘긴 것처럼 열려 받는 띠가 뜬다(TestStart의 day)
+    box.appendChild(row("play.html?test=lobby&clear=4&pearl=300", "⌂", "로비 (밤새 건진 것: 첫날)", "로비에 처음 온 날입니다. 홈의 스테이지 칸 위에 예고 한 줄이 뜹니다"));
+    box.appendChild(row("play.html?test=lobby&clear=4&pearl=300&day=1", "⌂", "로비 (밤새 건진 것: 받는 날)", "하루를 넘긴 것처럼 엽니다. 홈의 띠에서 받기를 누르면 진주가 오릅니다"));
+    // 10차: 결과 화면의 광고 단추(가짜 광고). 스테이지 판을 네 번 마친 뒤부터 나온다(위의 판 고르기로는 4스테이지부터. &runs=3을 붙이면 어느 판이든 이번이 넷째다)
+    box.appendChild(row("play.html?test=stage1&runs=3&wave=9", "▶", "광고 단추 보기 (1스테이지의 9웨이브부터)", "판이 끝나면 결과 화면의 다시 하기 옆에 광고 단추가 나옵니다. 누르면 5초짜리 가짜 광고가 뜹니다. 하루 3번"));
+    // 오늘의 바다(10차): 그날의 판이 끝없이 이어진다. 둘째 줄은 둘째 바퀴의 첫 웨이브부터(센 판을 깔아 준다). 로비에서 들어가는 길은 위의 "로비"에서 본다
+    box.appendChild(row("play.html?test=sea", "∞", "오늘의 바다", "스테이지를 다 막은 사람의 오늘의 바다를 처음부터 합니다. 등불이 꺼지면 기록 화면이 뜹니다"));
+    box.appendChild(row("play.html?test=sea&wave=11", "∞", "오늘의 바다 (둘째 바퀴부터)", "탑을 다 깔고 11웨이브부터 합니다. 바퀴가 바뀔 때의 알림과 세진 적을 봅니다"));
+    // 지표(10차): 이 기기에 적힌 이벤트를 본다. 위의 판 고르기로 연 판은 적히지 않고, 여기서 타이틀의 시작으로 한 판만 적힌다
+    box.appendChild(row("play.html?metrics=1", "▤", "지표", "이 기기의 퍼널과 돌아온 날, 광고 횟수를 봅니다. 닫고 시작을 누르면 처음부터 하는 판이 적힙니다"));
     // 견본(2026-12-29): 홈에 여울이 서 있다. 왼쪽의 얼굴 줄로 바꾼다(TestStart의 home. &stand=1을 붙이면 홈 그림이 없는 캐릭터도 컷신 그림으로 선다)
     box.appendChild(row("play.html?test=lobby&clear=10&dungeon=4&pearl=2000&cog=500&home=noeul", "⌂", "로비 (견본: 홈의 등대지기 여섯)", "홈에 노을이 서 있습니다. 등불 아래의 얼굴을 눌러 닻별, 유리, 그믐으로 바꿉니다. 이 넷은 시험용에서만 나옵니다"));
   }
