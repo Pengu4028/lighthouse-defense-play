@@ -45,7 +45,7 @@
   <div id="runs"></div>
   <h2>그 밖에 볼 것</h2>
   <div id="more"></div>
-  <p style="margin-top:28px">빌드 2026-12-31 22:09, 커밋 7476a1f7</p>
+  <p style="margin-top:28px">빌드 2026-12-31 22:09, 커밋 4e1eeae5</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","power":0},
@@ -79,20 +79,20 @@
   var NEWS = [
     ["test=tutor1", "▶", "튜토리얼 (적부터)", "1~3웨이브를 새로 짰습니다. 1웨이브의 적이 13마리에서 26마리가 됐고 판은 한 번만 멈춥니다"],
     // 서버의 공지, 점검, 업데이트. 셋 다 가짜 서버다(TestStart의 live)
-    ["test=lobby&live=notice&" + ALL + "&pay=0", "!", "공지", "로비에 들어가면 공지 창이 뜹니다. 확인 옆의 화살표로 세 개를 넘겨 봅니다. 설정 창 아래의 공지를 누르면 다시 볼 수 있습니다"],
-    ["test=lobby&live=maint&" + ALL + "&pay=0", "◔", "점검 중", "시작을 누르면 점검 창이 뜹니다. 다시 확인을 두 번 누르면 점검이 끝나고 로비로 들어갑니다"],
-    ["test=lobby&live=update&" + ALL + "&pay=0", "↻", "업데이트", "시작을 누르면 업데이트 창이 뜹니다. 새로고침을 누르면 페이지를 다시 읽습니다"],
-    ["test=lobby&" + ALL + "&pearl=50000&cog=5000&badge=5000&coral=6000&pay=0", "⌂", "로비", "모든 판이 열려 있습니다. 금화 50,000, 황동 톱니 5,000, 휘장 5,000, 진주 6,000으로 처음부터 키워 봅니다"],
-    ["test=box&" + ALL + "&pearl=1000&cog=500&coral=6000&pay=0", "▣", "장비 상자", "진주 6,000으로 200번까지 열 수 있습니다. 확률 보기와 하루 한 번 무료인 보급 상자도 여기 있습니다"],
-    ["test=box&" + ALL + "&pearl=1000&cog=500&coral=600&opened=49&pay=0", "★", "장비 상자 (전설 고르기)", "한 번 더 열면 나온 것을 본 뒤에 전설을 하나 고릅니다"],
+    ["test=lobby&live=notice&" + ALL + "", "!", "공지", "로비에 들어가면 공지 창이 뜹니다. 확인 옆의 화살표로 세 개를 넘겨 봅니다. 설정 창 아래의 공지를 누르면 다시 볼 수 있습니다"],
+    ["test=lobby&live=maint&" + ALL + "", "◔", "점검 중", "시작을 누르면 점검 창이 뜹니다. 다시 확인을 두 번 누르면 점검이 끝나고 로비로 들어갑니다"],
+    ["test=lobby&live=update&" + ALL + "", "↻", "업데이트", "시작을 누르면 업데이트 창이 뜹니다. 새로고침을 누르면 페이지를 다시 읽습니다"],
+    ["test=lobby&" + ALL + "&pearl=50000&cog=5000&badge=5000&coral=6000", "⌂", "로비", "모든 판이 열려 있습니다. 금화 50,000, 황동 톱니 5,000, 휘장 5,000, 진주 6,000으로 처음부터 키워 봅니다"],
+    ["test=box&" + ALL + "&pearl=1000&cog=500&coral=6000", "▣", "장비 상자", "진주 6,000으로 200번까지 열 수 있습니다. 확률 보기와 하루 한 번 무료인 보급 상자도 여기 있습니다"],
+    ["test=box&" + ALL + "&pearl=1000&cog=500&coral=600&opened=49", "★", "장비 상자 (전설 고르기)", "한 번 더 열면 나온 것을 본 뒤에 전설을 하나 고릅니다"],
     ["test=keeper&" + ALL + "&keeper=20&pearl=50000&badge=1000", "↑", "등대지기 강화", "여섯 명 모두 레벨 20입니다. 휘장으로 돌파하면 레벨을 더 올릴 수 있습니다. 재능은 첫 칸이 열려 있습니다"],
     ["test=gear&" + ALL + "&cog=2000&slot=5&keeper=20&wear=focus_mirror:2,wide_mirror:3,last_wick:1,ember_wick:6,call_bell:3,tide_bell:4,hook_tip:3,burn_powder:2,ice_anchor:1,split_focus:2", "◈", "장비와 칩", "등급과 별이 저마다 다른 장비와 칩을 가졌습니다. 황동 톱니 2,000으로 슬롯을 강화합니다"],
     ["test=stages&clear=10&hard=2&dungeon=4&fit=100", "⚑", "어려움 고르기", "어려움 3을 할 차례이고 전투력은 그 판의 권장쯤입니다. 위의 탭으로 보통 스테이지와 오갑니다"],
-    ["test=shop&pay=0&clear=3&pearl=300&cog=60&coral=60", "₩", "상점 (정식 빌드의 모습)", "결제와 광고가 없는 상점입니다. 금화 300, 황동 톱니 60, 진주 60을 가졌습니다"],
-    ["test=shop&ads=shop_free,shop_refresh,speed&" + ALL + "&pearl=1240&cog=86&badge=30&coral=100&paid=245", "₩", "상점 (결제와 광고를 켠 모습)", "패키지 탭과 진주 탭, 원화 값이 보입니다. 결제 창은 가짜라서 실제 돈이 나가지 않습니다. 원화 값은 견본입니다"],
-    ["test=lobby&old=1&clear=10&dungeon=4&train=8&wear=wide_mirror:3,ember_wick:3,tide_bell:2,hook_tip:2,burn_powder:1&pearl=300&cog=40&pay=0", "!", "하던 사람이 처음 열었을 때", "단련과 장비를 새 성장으로 옮겼다는 안내 창이 뜨고, 닫으면 새로 생긴 것의 안내가 이어집니다"],
-    ["test=lobby&clear=3&dungeon=1&coral=30&fit=100&guide=box&pay=0", "…", "새벽의 안내 (장비 상자)", "상자가 막 열린 사람입니다. 잠시 뒤 새벽이 상점으로 데려가 하나 열게 합니다"],
-    ["test=lobby&clear=6&dungeon=3&badge=20&fit=100&guide=break&pay=0", "…", "새벽의 안내 (첫 휘장)", "휘장을 처음 얻고 로비에 돌아온 사람입니다"]
+    ["test=shop&" + ALL + "&pearl=1240&cog=86&badge=30&coral=100&paid=245", "₩", "상점", "공유 링크와 같은 상점입니다. 패키지와 진주를 살 수 있고, 결제 창은 가짜라서 실제 돈이 나가지 않습니다. 원화 값은 견본입니다"],
+    ["test=shop&ads=shop_free,shop_refresh,speed&" + ALL + "&pearl=1240&cog=86&badge=30&coral=100&paid=245", "₩", "상점 (아직 켜지 않은 광고까지)", "공유 링크에는 없는 모습입니다. 2배속과 일일 상점에 광고를 걸고 영구 2배속을 팝니다"],
+    ["test=lobby&old=1&clear=10&dungeon=4&train=8&wear=wide_mirror:3,ember_wick:3,tide_bell:2,hook_tip:2,burn_powder:1&pearl=300&cog=40", "!", "하던 사람이 처음 열었을 때", "단련과 장비를 새 성장으로 옮겼다는 안내 창이 뜨고, 닫으면 새로 생긴 것의 안내가 이어집니다"],
+    ["test=lobby&clear=3&dungeon=1&coral=30&fit=100&guide=box", "…", "새벽의 안내 (장비 상자)", "상자가 막 열린 사람입니다. 잠시 뒤 새벽이 상점으로 데려가 하나 열게 합니다"],
+    ["test=lobby&clear=6&dungeon=3&badge=20&fit=100&guide=break", "…", "새벽의 안내 (첫 휘장)", "휘장을 처음 얻고 로비에 돌아온 사람입니다"]
   ];
   var MORE = [
     // 밤새 건진 것: 로비에 처음 온 날은 홈에 예고가 뜨고, &day=1을 붙이면 하루를 넘긴 것처럼 열려 받는 띠가 뜬다(TestStart의 day)
