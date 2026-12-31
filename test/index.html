@@ -45,7 +45,7 @@
   <div id="runs"></div>
   <h2>그 밖에 볼 것</h2>
   <div id="more"></div>
-  <p style="margin-top:28px">빌드 2026-12-31 13:26, 커밋 571ec513</p>
+  <p style="margin-top:28px">빌드 2026-12-31 16:44, 커밋 38fdffae</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","power":0},
@@ -77,6 +77,10 @@
   // 새로 바뀐 것: 주소의 값, 표시, 이름, 설명. 재화의 값은 저장의 이름이다(pearl 금화, cog 황동 톱니, badge 휘장, coral 진주)
   var ALL = "clear=10&hard=9&dungeon=4";   // 어려움까지 모든 판이 열려 있다
   var NEWS = [
+    // 서버의 공지, 점검, 업데이트. 셋 다 가짜 서버다(TestStart의 live)
+    ["test=lobby&live=notice&" + ALL + "&pay=0", "!", "공지", "로비에 들어가면 공지 창이 뜹니다. 확인 옆의 화살표로 세 개를 넘겨 봅니다. 설정 창 아래의 공지를 누르면 다시 볼 수 있습니다"],
+    ["test=lobby&live=maint&" + ALL + "&pay=0", "◔", "점검 중", "시작을 누르면 점검 창이 뜹니다. 다시 확인을 두 번 누르면 점검이 끝나고 로비로 들어갑니다"],
+    ["test=lobby&live=update&" + ALL + "&pay=0", "↻", "업데이트", "시작을 누르면 업데이트 창이 뜹니다. 새로고침을 누르면 페이지를 다시 읽습니다"],
     ["test=lobby&" + ALL + "&pearl=50000&cog=5000&badge=5000&coral=6000&pay=0", "⌂", "로비", "모든 판이 열려 있습니다. 금화 50,000, 황동 톱니 5,000, 휘장 5,000, 진주 6,000으로 처음부터 키워 봅니다"],
     ["test=box&" + ALL + "&pearl=1000&cog=500&coral=6000&pay=0", "▣", "장비 상자", "진주 6,000으로 200번까지 열 수 있습니다. 확률 보기와 하루 한 번 무료인 보급 상자도 여기 있습니다"],
     ["test=box&" + ALL + "&pearl=1000&cog=500&coral=600&opened=49&pay=0", "★", "장비 상자 (전설 고르기)", "한 번 더 열면 나온 것을 본 뒤에 전설을 하나 고릅니다"],
