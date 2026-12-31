@@ -26,6 +26,8 @@
       #loading-bar { position: absolute; left: calc(var(--u) * 150); top: calc(var(--u) * 577); width: calc(var(--u) * 240); height: calc(var(--u) * 14); box-sizing: border-box; border: calc(var(--u) * 2) solid #2f465d; border-radius: calc(var(--u) * 7); background: #0a1626; overflow: hidden; }
       #loading-fill { width: 0; height: 100%; background: #ffcf6b; transition: width 0.15s; }
       #loading-text { position: absolute; left: 0; top: calc(var(--u) * 604); width: 100%; color: #cbd5d6; font: calc(var(--u) * 17)/1.5 sans-serif; text-align: center; white-space: pre-wrap; }
+      #loading-note { position: absolute; left: 0; bottom: calc(var(--u) * 24); width: 100%; color: #7f93a3; font: calc(var(--u) * 13)/1.5 sans-serif; text-align: center; }
+      #loading-note a { color: inherit; }
     </style>
   </head>
   <body>
@@ -35,16 +37,46 @@
         <img id="loading-logo" src="logo.png" alt="등대지기 디펜스">
         <div id="loading-bar"><div id="loading-fill"></div></div>
         <div id="loading-text">불러오는 중…</div>
+        <div id="loading-note" hidden>게임 개선을 위해 진행 기록을 익명으로 수집합니다. (<a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">Google 애널리틱스</a>)</div>
       </div>
     </div>
-    <script src="Build/Web.loader.js?v=9853011c"></script>
+    <script>
+      // 진행 기록을 Google 애널리틱스로 보낸다(docs/mvp/METRICS.md의 "공유 링크의 기록"). 게임은 Plugins/WebGL/LdTrack.jslib로 이 함수를 부른다.
+      // 공유 링크에서만 보낸다. 시험용 링크와 PC에서 띄운 것은 보내지 않는다. 막혀 있어도 게임은 그대로 돈다.
+      //   ?count=off 이 브라우저는 앞으로 세지 않는다(만드는 사람용)   ?count=on 다시 센다   ?count=check 어디서든 보내고 콘솔의 DebugView에 띄운다
+      window.ldTrack = (function () {
+        var here = window.location, ask = /[?&]count=(off|on|check)\b/.exec(here.search), mode = ask ? ask[1] : "";
+        try {
+          if (mode === "off") localStorage.setItem("ld.count", "off");
+          if (mode === "on") localStorage.removeItem("ld.count");
+          if (mode === "" && localStorage.getItem("ld.count") === "off") mode = "off";
+        } catch (e) { }
+        var shared = here.hostname === "pengu4028.github.io" && here.pathname.indexOf("/test/") < 0;
+        if (mode === "off" || (!shared && mode !== "check")) return function () { };
+        var id = "G-Z1VY20B9LY", set = { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_domain: here.hostname, cookie_path: "/lighthouse-defense-play/" };
+        if (mode === "check") set.debug_mode = true;
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag("js", new Date());
+        gtag("config", id, set);
+        var tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(tag);
+        document.querySelector("#loading-note").hidden = false;
+        return function (name, props) { try { gtag("event", name, props || {}); } catch (e) { } };
+      })();
+      var opened = Date.now();
+      ldTrack("page_open");
+    </script>
+    <script src="Build/Web.loader.js?v=7476a1f7"></script>
     <script>
       var loading = document.querySelector("#loading");
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/Web.data.unityweb?v=9853011c",
-        frameworkUrl: "Build/Web.framework.js.unityweb?v=9853011c",
-        codeUrl: "Build/Web.wasm.unityweb?v=9853011c",
+        dataUrl: "Build/Web.data.unityweb?v=7476a1f7",
+        frameworkUrl: "Build/Web.framework.js.unityweb?v=7476a1f7",
+        codeUrl: "Build/Web.wasm.unityweb?v=7476a1f7",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "등대지기 디펜스",
@@ -56,10 +88,12 @@
       }).then(function () {
         loading.classList.add("done");
         setTimeout(function () { loading.style.display = "none"; }, 300);
+        ldTrack("game_loaded", { sec: Math.round((Date.now() - opened) / 1000) });
       }).catch(function (message) {
         // 막대를 감추고 그 자리에 오류를 적는다.
         document.querySelector("#loading-bar").style.display = "none";
         document.querySelector("#loading-text").textContent = message;
+        ldTrack("load_fail");
       });
     </script>
   </body>
