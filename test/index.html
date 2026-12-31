@@ -45,7 +45,7 @@
   <div id="runs"></div>
   <h2>그 밖에 볼 것</h2>
   <div id="more"></div>
-  <p style="margin-top:28px">빌드 2026-12-31 22:09, 커밋 4e1eeae5</p>
+  <p style="margin-top:28px">빌드 2027-01-01 00:10, 커밋 612ed74b</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","power":0},
@@ -77,6 +77,8 @@
   // 새로 바뀐 것: 주소의 값, 표시, 이름, 설명. 재화의 값은 저장의 이름이다(pearl 금화, cog 황동 톱니, badge 휘장, coral 진주)
   var ALL = "clear=10&hard=9&dungeon=4";   // 어려움까지 모든 판이 열려 있다
   var NEWS = [
+    ["test=stage2&fresh=1", "×2", "2배속 (2스테이지)", "처음 한 번 뜨는 단추 안내가 보이고, ×1을 누르면 광고 창이 뜹니다. 끝까지 보면 그 판이 끝날 때까지 2배속입니다"],
+    ["test=lobby&" + ALL + "&noads=1&runs=4&pearl=1240&cog=86&badge=30&coral=100", "₩", "광고 제거를 산 사람", "로비에서 판을 시작해 보세요. 2배속이 광고 없이 켜지고, 결과 화면의 추가 보상도 누르면 바로 받습니다. 하루 3번은 그대로입니다"],
     ["test=tutor1", "▶", "튜토리얼 (적부터)", "1~3웨이브를 새로 짰습니다. 1웨이브의 적이 13마리에서 26마리가 됐고 판은 한 번만 멈춥니다"],
     // 서버의 공지, 점검, 업데이트. 셋 다 가짜 서버다(TestStart의 live)
     ["test=lobby&live=notice&" + ALL + "", "!", "공지", "로비에 들어가면 공지 창이 뜹니다. 확인 옆의 화살표로 세 개를 넘겨 봅니다. 설정 창 아래의 공지를 누르면 다시 볼 수 있습니다"],
@@ -89,7 +91,7 @@
     ["test=gear&" + ALL + "&cog=2000&slot=5&keeper=20&wear=focus_mirror:2,wide_mirror:3,last_wick:1,ember_wick:6,call_bell:3,tide_bell:4,hook_tip:3,burn_powder:2,ice_anchor:1,split_focus:2", "◈", "장비와 칩", "등급과 별이 저마다 다른 장비와 칩을 가졌습니다. 황동 톱니 2,000으로 슬롯을 강화합니다"],
     ["test=stages&clear=10&hard=2&dungeon=4&fit=100", "⚑", "어려움 고르기", "어려움 3을 할 차례이고 전투력은 그 판의 권장쯤입니다. 위의 탭으로 보통 스테이지와 오갑니다"],
     ["test=shop&" + ALL + "&pearl=1240&cog=86&badge=30&coral=100&paid=245", "₩", "상점", "공유 링크와 같은 상점입니다. 패키지와 진주를 살 수 있고, 결제 창은 가짜라서 실제 돈이 나가지 않습니다. 원화 값은 견본입니다"],
-    ["test=shop&ads=shop_free,shop_refresh,speed&" + ALL + "&pearl=1240&cog=86&badge=30&coral=100&paid=245", "₩", "상점 (아직 켜지 않은 광고까지)", "공유 링크에는 없는 모습입니다. 2배속과 일일 상점에 광고를 걸고 영구 2배속을 팝니다"],
+    ["test=shop&ads=shop_free,shop_refresh&" + ALL + "&pearl=1240&cog=86&badge=30&coral=100&paid=245", "₩", "상점 (아직 켜지 않은 광고까지)", "공유 링크에는 없는 모습입니다. 일일 상점의 무료 진주와 목록 갱신에 광고를 겁니다"],
     ["test=lobby&old=1&clear=10&dungeon=4&train=8&wear=wide_mirror:3,ember_wick:3,tide_bell:2,hook_tip:2,burn_powder:1&pearl=300&cog=40", "!", "하던 사람이 처음 열었을 때", "단련과 장비를 새 성장으로 옮겼다는 안내 창이 뜨고, 닫으면 새로 생긴 것의 안내가 이어집니다"],
     ["test=lobby&clear=3&dungeon=1&coral=30&fit=100&guide=box", "…", "새벽의 안내 (장비 상자)", "상자가 막 열린 사람입니다. 잠시 뒤 새벽이 상점으로 데려가 하나 열게 합니다"],
     ["test=lobby&clear=6&dungeon=3&badge=20&fit=100&guide=break", "…", "새벽의 안내 (첫 휘장)", "휘장을 처음 얻고 로비에 돌아온 사람입니다"]
@@ -102,8 +104,6 @@
     ["test=lobby&" + ALL + "&home=noeul", "⌂", "로비 (홈의 등대지기 여섯)", "홈에 노을이 서 있습니다. 왼쪽 위의 얼굴을 누르고 등대지기 변경에서 여섯 명을 바꿔 봅니다"],
     // 결과 화면의 광고 단추(가짜 광고). 스테이지 판을 네 번 마친 뒤부터 나온다(&runs=3을 붙이면 어느 판이든 이번이 넷째다)
     ["test=stage1&runs=3&wave=9", "▶", "광고 단추 보기 (1스테이지의 9웨이브부터)", "판이 끝나면 결과 화면의 다시 하기 옆에 광고 단추가 나옵니다. 누르면 5초짜리 가짜 광고가 뜹니다. 하루 3번"],
-    // 2배속: ads=speed는 꺼 둔 광고 자리를 켠다(TestStart의 ads). 붙이지 않은 판은 무료로 쓴다
-    ["test=stage2&ads=speed&fresh=1", "×2", "2배속에 광고를 건 상태 (2스테이지)", "처음 한 번 뜨는 단추 안내가 보이고, ×1을 누르면 광고 창이 뜹니다. 끝까지 보면 새벽 4시까지 2배속을 씁니다. 다른 판에서는 광고 없이 눌러 씁니다"],
     // 오늘의 바다: 그날의 판이 끝없이 이어진다. 둘째 줄은 둘째 바퀴의 첫 웨이브부터(센 판을 깔아 준다)
     ["test=sea", "∞", "오늘의 바다", "스테이지를 다 막은 사람의 오늘의 바다를 처음부터 합니다. 등불이 꺼지면 기록 화면이 뜹니다"],
     ["test=sea&wave=11", "∞", "오늘의 바다 (둘째 바퀴부터)", "탑을 다 깔고 11웨이브부터 합니다. 바퀴가 바뀔 때의 알림과 세진 적을 봅니다"],
