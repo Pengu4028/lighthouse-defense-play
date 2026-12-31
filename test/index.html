@@ -45,7 +45,7 @@
   <div id="runs"></div>
   <h2>그 밖에 볼 것</h2>
   <div id="more"></div>
-  <p style="margin-top:28px">빌드 2026-12-31 16:44, 커밋 38fdffae</p>
+  <p style="margin-top:28px">빌드 2026-12-31 18:56, 커밋 21083612</p>
 </main>
 <script>
   var RUNS = [{"kind":"Tutorial","number":1,"name":"첫 밤","info":"","power":0},
@@ -77,6 +77,8 @@
   // 새로 바뀐 것: 주소의 값, 표시, 이름, 설명. 재화의 값은 저장의 이름이다(pearl 금화, cog 황동 톱니, badge 휘장, coral 진주)
   var ALL = "clear=10&hard=9&dungeon=4";   // 어려움까지 모든 판이 열려 있다
   var NEWS = [
+    // 튜토리얼의 견본 2(TestStart의 soft)
+    ["test=tutor1&soft=2", "▶", "튜토리얼 (견본 2: 적부터)", "처음 세 웨이브를 바꿨습니다. 적이 두 배로 오고 한 번만 멈춥니다. 지금 것과 견본 1은 아래의 튜토리얼에 있습니다"],
     // 서버의 공지, 점검, 업데이트. 셋 다 가짜 서버다(TestStart의 live)
     ["test=lobby&live=notice&" + ALL + "&pay=0", "!", "공지", "로비에 들어가면 공지 창이 뜹니다. 확인 옆의 화살표로 세 개를 넘겨 봅니다. 설정 창 아래의 공지를 누르면 다시 볼 수 있습니다"],
     ["test=lobby&live=maint&" + ALL + "&pay=0", "◔", "점검 중", "시작을 누르면 점검 창이 뜹니다. 다시 확인을 두 번 누르면 점검이 끝나고 로비로 들어갑니다"],
@@ -160,8 +162,11 @@
       box.appendChild(make("h2", part[1]));
       RUNS.filter(function (r) { return r.kind === part[0]; }).forEach(function (r) {
         box.appendChild(r.kind === "Tutorial" ? row(link(r), "▶", "튜토리얼", "안내가 나오는 첫 10웨이브") : row(link(r), r.number, r.name, r.info + (r.power ? ". 권장 전투력 " + r.power.toLocaleString("ko") : "")));
-        // 견본(2026-12-28): 1웨이브의 안내가 판을 한 번만 세운다. 공유 링크의 게임에는 없다(TestStart.Soft)
-        if (r.kind === "Tutorial") box.appendChild(row(link(r) + "&soft=1", "▶", "튜토리얼 (견본: 덜 멈춤)", "1웨이브에서 판이 멈추는 것은 처음 한 번뿐입니다. 나머지 안내는 멈추지 않고 알려 줍니다"));
+        // 튜토리얼의 견본 둘. 공유 링크의 게임에는 없다(TestStart의 soft): 1 덜 멈춤(2026-12-28), 2 적부터(2026-12-31)
+        if (r.kind === "Tutorial") {
+          box.appendChild(row(link(r) + "&soft=1", "▶", "튜토리얼 (견본 1: 덜 멈춤)", "1웨이브에서 판이 멈추는 것은 처음 한 번뿐입니다. 나머지 안내는 멈추지 않고 알려 줍니다"));
+          box.appendChild(row(link(r) + "&soft=2", "▶", "튜토리얼 (견본 2: 적부터)", "멈추는 것은 처음 한 번뿐이고, 1웨이브와 3웨이브에 적이 두 배로 옵니다. 4웨이브부터는 지금과 같습니다"));
+        }
       });
     });
   }
